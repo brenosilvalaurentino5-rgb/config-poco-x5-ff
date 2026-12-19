@@ -7,72 +7,216 @@
   <title>Config Poco X5 - FF</title>
   <style>
     :root {
-      --bg-base: #0b0b0e; --bg-item: #1f1f27; --border: #2a2a35;
-      --poco-yellow: #ffd400; --text-primary: #f5f5f7;
+      --bg-base: #0b0b0e; --bg-surface: #141419; --bg-card: #191920; --bg-item: #1f1f27;
+      --border: #2a2a35; --poco-yellow: #ffd400; --text-primary: #f5f5f7; --text-secondary: #a1a1b0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: rgba(255,212,0,0.2); }
-    body { font-family: system-ui, sans-serif; background: var(--bg-base); color: var(--text-primary); padding: 16px; }
-    h1 { font-size: 1.15rem; color: var(--poco-yellow); margin-bottom: 12px; }
-    .list { display: flex; flex-direction: column; gap: 10px; }
-    .item {
-      width: 100%; text-align: left; background: var(--bg-item); color: var(--text-primary);
-      border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 0.95rem;
-      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
-    }
-    .item.done { border-color: var(--poco-yellow); opacity: 0.75; }
-    .tag { font-size: 0.75rem; color: var(--poco-yellow); font-weight: 700; }
-    #toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: #1f1f27; color: var(--poco-yellow); border: 1px solid var(--poco-yellow);
-      padding: 10px 16px; border-radius: 999px; font-size: 0.85rem; display: none; z-index: 99;
-    }
+    body { font-family: system-ui, sans-serif; background: var(--bg-base); color: var(--text-primary); padding: 14px 14px 64px; max-width: 560px; margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(11,11,14,0.95); padding: 10px 0 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge { background: var(--poco-yellow); color: #0b0b0e; font-size: 0.72rem; font-weight: 900; padding: 4px 8px; border-radius: 6px; }
+    h1 { font-size: 1.05rem; flex: 1; }
+    .chip { font-size: 0.75rem; color: var(--poco-yellow); border: 1px solid rgba(255,212,0,0.4); padding: 3px 8px; border-radius: 999px; }
+    .prog-txt { font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px; display: flex; justify-content: space-between; }
+    .bar { height: 7px; background: var(--bg-item); border-radius: 999px; overflow: hidden; margin-top: 5px; }
+    .fill { height: 100%; width: 0%; background: var(--poco-yellow); transition: width 0.2s; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
+    .tab { background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
+    .tab.active { background: var(--poco-yellow); color: #0b0b0e; border-color: var(--poco-yellow); }
+    .sec { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
+    .sec-head { padding: 12px 14px; background: var(--bg-card); display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 0.92rem; }
+    .sec-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .btn-copy { width: 100%; background: var(--poco-yellow); color: #0b0b0e; border: none; border-radius: 10px; padding: 11px; font-weight: 800; font-size: 0.88rem; cursor: pointer; margin-bottom: 4px; }
+    .row { display: flex; gap: 8px; align-items: stretch; background: var(--bg-item); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .row.done { border-color: var(--poco-yellow); opacity: 0.72; }
+    .check-btn { flex: 1; background: none; border: none; color: inherit; text-align: left; display: flex; gap: 10px; align-items: center; cursor: pointer; }
+    .box { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--poco-yellow); display: grid; place-items: center; flex-shrink: 0; font-weight: 900; color: #0b0b0e; font-size: 0.8rem; }
+    .row.done .box { background: var(--poco-yellow); }
+    .title { font-size: 0.88rem; font-weight: 700; display: block; }
+    .val { font-size: 0.76rem; color: var(--poco-yellow); display: block; margin-top: 2px; }
+    .go { background: rgba(255,212,0,0.12); color: var(--poco-yellow); border: 1px solid rgba(255,212,0,0.35); border-radius: 8px; padding: 0 10px; font-weight: 800; font-size: 0.75rem; cursor: pointer; }
+    .reset { width: 100%; background: rgba(255,77,79,0.15); color: #ff6b6d; border: 1px solid rgba(255,77,79,0.4); border-radius: 10px; padding: 12px; font-weight: 800; cursor: pointer; margin-top: 6px; }
+    #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #1f1f27; color: var(--poco-yellow); border: 1px solid var(--poco-yellow); padding: 10px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; display: none; z-index: 99; max-width: 92vw; text-align: center; }
   </style>
 </head>
 <body>
-  <h1>Config Poco X5 5G - FF</h1>
-  <div class="list" id="list"></div>
+  <header>
+    <div class="top">
+      <span class="badge">POCO X5</span>
+      <h1>Config Poco X5 - FF</h1>
+      <span class="chip">DPI 400</span>
+    </div>
+    <div class="prog-txt"><span>Progresso</span><span id="progText">0/27 (0%)</span></div>
+    <div class="bar"><div class="fill" id="progFill"></div></div>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+  <main id="app"></main>
+  <button type="button" class="reset" id="resetBtn">Resetar checklist</button>
   <div id="toast"></div>
 
   <script>
-    const items = [
-      { id: "ff", title: "Abrir Free Fire", action: "app:freefire", key: "ff" },
-      { id: "gt", title: "Abrir Game Turbo", action: "app:gameturbo", key: "gameturbo" },
-      { id: "bat", title: "Bateria do Free Fire", action: "app:freefire_battery", key: "battery" },
-      { id: "dpi", title: "DPI 400 (Largura mínima)", action: "", key: "dpi" },
-      { id: "hz", title: "Tela 120 Hz", action: "", key: "hz" }
+    const DATA = [
+      { cat: "sensi", title: "Sensibilidade (OB56)", copySensi: true, items: [
+        { id: "s1", label: "Geral", val: "190–200", search: "sensibilidade", action: "app:freefire", key: "sensi_geral" },
+        { id: "s2", label: "Ponto vermelho", val: "185–195", search: "sensibilidade", action: "app:freefire", key: "sensi_red" },
+        { id: "s3", label: "Mira 2x", val: "175–185", search: "sensibilidade", action: "app:freefire", key: "sensi_2x" },
+        { id: "s4", label: "Mira 4x", val: "165–180", search: "sensibilidade", action: "app:freefire", key: "sensi_4x" },
+        { id: "s5", label: "AWM / Francotirador", val: "120–145", search: "sensibilidade", action: "app:freefire", key: "sensi_awm" },
+        { id: "s6", label: "Olhadinha", val: "150–170", search: "sensibilidade", action: "app:freefire", key: "sensi_olhadinha" }
+      ]},
+      { cat: "tela", title: "Tela e Toque", items: [
+        { id: "t1", label: "Taxa de atualização", val: "120 Hz", search: "taxa de atualizacao", action: "settings:display", key: "hz" },
+        { id: "t2", label: "Velocidade do ponteiro", val: "Máxima", search: "velocidade do ponteiro", action: "settings:input", key: "pointer" },
+        { id: "t3", label: "Atraso ao tocar e segurar", val: "Curto", search: "toque e manter", action: "settings:accessibility", key: "touch_delay" },
+        { id: "t4", label: "Tamanho da fonte e exibição", val: "Pequeno", search: "tamanho da fonte", action: "settings:display", key: "font" },
+        { id: "t5", label: "Brilho automático", val: "Desativado", search: "brilho", action: "settings:display", key: "brightness" }
+      ]},
+      { cat: "acessibilidade", title: "Acessibilidade", items: [
+        { id: "a1", label: "Tempo de permanência (clique automático)", val: "Desativado / 0.2s", search: "clique automatico", action: "settings:accessibility", key: "dwell" },
+        { id: "a2", label: "Remover animações", val: "Ativado", search: "remover animacoes", action: "settings:accessibility", key: "no_anim" },
+        { id: "a3", label: "Controle por interruptor", val: "Conforme treino", search: "interruptor", action: "settings:accessibility", key: "switch_access" },
+        { id: "a4", label: "TalkBack", val: "Desativado", search: "talkback", action: "settings:accessibility", key: "talkback" }
+      ]},
+      { cat: "dev", title: "Opções do Desenvolvedor", items: [
+        { id: "d1", label: "Menor largura (DPI)", val: "400 dp", search: "menor largura", action: "settings:dev", key: "dpi" },
+        { id: "d2", label: "Escala de animação da janela", val: "0.5x ou Desligada", search: "escala de animacao", action: "settings:dev", key: "anim_win" },
+        { id: "d3", label: "Escala de transição", val: "0.5x ou Desligada", search: "transicao", action: "settings:dev", key: "anim_trans" },
+        { id: "d4", label: "Escala de duração do animator", val: "0.5x ou Desligada", search: "animator", action: "settings:dev", key: "anim_dur" },
+        { id: "d5", label: "Limite de processos em segundo plano", val: "No máximo 2 ou Padrão", search: "processos", action: "settings:dev", key: "bg_proc" }
+      ]},
+      { cat: "gameturbo", title: "Game Turbo", items: [
+        { id: "g1", label: "Abrir Game Turbo", val: "Ativo", search: "game turbo", action: "app:gameturbo", key: "gameturbo" },
+        { id: "g2", label: "Resposta ao toque", val: "Máxima", search: "game turbo", action: "app:gameturbo", key: "gt_touch" },
+        { id: "g3", label: "Sensibilidade ao toque contínuo", val: "Alta", search: "game turbo", action: "app:gameturbo", key: "gt_sensi" },
+        { id: "g4", label: "Modo Não Perturbe no jogo", val: "Ativado", search: "nao perturbe", action: "app:gameturbo", key: "dnd" }
+      ]},
+      { cat: "bateria", title: "Bateria e Desempenho", items: [
+        { id: "b1", label: "Economia de bateria do Free Fire", val: "Sem restrições", search: "bateria", action: "app:freefire_battery", key: "battery" },
+        { id: "b2", label: "Modo de desempenho", val: "Desempenho / Balanceado", search: "bateria", action: "settings:battery", key: "perf" },
+        { id: "b3", label: "Abrir Free Fire", val: "Pronto", search: "free fire", action: "app:freefire", key: "ff" }
+      ]}
     ];
 
-    const state = {};
-    const listEl = document.getElementById("list");
+    const TABS = [
+      ["all", "Todas"], ["sensi", "Sensibilidade"], ["tela", "Tela e Toque"],
+      ["acessibilidade", "Acessibilidade"], ["dev", "Desenvolvedor"], ["gameturbo", "Game Turbo"], ["bateria", "Bateria"]
+    ];
+
+    let filter = "all";
+    const done = {};
     const toastEl = document.getElementById("toast");
 
-    function showToast(msg) {
+    function toast(msg) {
       toastEl.textContent = msg;
       toastEl.style.display = "block";
       clearTimeout(window._t);
       window._t = setTimeout(() => { toastEl.style.display = "none"; }, 2200);
     }
 
-    function triggerItem(item, el) {
-      state[item.id] = !state[item.id];
-      el.classList.toggle("done", !!state[item.id]);
-
-      if (item.action && window.AndroidBridge && typeof window.AndroidBridge.openSetting === "function") {
-        window.AndroidBridge.openSetting(item.action, item.key);
-        showToast("Abrindo: " + item.title);
-      } else {
-        showToast((state[item.id] ? "Marcado: " : "Desmarcado: ") + item.title);
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
       }
+      toast(msg);
     }
 
-    items.forEach(item => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "item";
-      btn.innerHTML = `<span>${item.title}</span><span class="tag">TOCAR</span>`;
-      btn.addEventListener("click", () => triggerItem(item, btn));
-      listEl.appendChild(btn);
+    function callBridge(action, key, term) {
+      copyText(term, "Copiado: " + term);
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.openSetting === "function") {
+          window.AndroidBridge.openSetting(action, key);
+        }
+      } catch (e) {}
+    }
+
+    function updateProgress() {
+      const allIds = DATA.flatMap(s => s.items.map(i => i.id));
+      const count = allIds.filter(id => done[id]).length;
+      const pct = Math.round((count / allIds.length) * 100);
+      document.getElementById("progText").textContent = `${count}/${allIds.length} (${pct}%)`;
+      document.getElementById("progFill").style.width = pct + "%";
+    }
+
+    function renderTabs() {
+      const el = document.getElementById("tabs");
+      el.innerHTML = "";
+      TABS.forEach(([key, label]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tab" + (filter === key ? " active" : "");
+        b.textContent = label;
+        b.addEventListener("click", () => { filter = key; renderTabs(); renderApp(); });
+        el.appendChild(b);
+      });
+    }
+
+    function renderApp() {
+      const app = document.getElementById("app");
+      app.innerHTML = "";
+      DATA.filter(s => filter === "all" || s.cat === filter).forEach(sec => {
+        const card = document.createElement("section");
+        card.className = "sec";
+        const head = document.createElement("div");
+        head.className = "sec-head";
+        const secDone = sec.items.filter(i => done[i.id]).length;
+        head.innerHTML = `<span>${sec.title}</span><span>${secDone}/${sec.items.length}</span>`;
+        card.appendChild(head);
+
+        const body = document.createElement("div");
+        body.className = "sec-body";
+
+        if (sec.copySensi) {
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "btn-copy";
+          copyBtn.textContent = "Copiar sensi OB56";
+          copyBtn.addEventListener("click", () => {
+            copyText("Geral 195 | Ponto vermelho 190 | 2x 180 | 4x 172 | AWM 135 | Olhadinha 160", "Sensi OB56 copiada");
+          });
+          body.appendChild(copyBtn);
+        }
+
+        sec.items.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "row" + (done[item.id] ? " done" : "");
+
+          const chk = document.createElement("button");
+          chk.type = "button";
+          chk.className = "check-btn";
+          chk.innerHTML = `<span class="box">${done[item.id] ? "✓" : ""}</span><span><span class="title">${item.label}</span><span class="val">${item.val}</span></span>`;
+          chk.addEventListener("click", () => {
+            done[item.id] = !done[item.id];
+            renderApp();
+            updateProgress();
+          });
+
+          const go = document.createElement("button");
+          go.type = "button";
+          go.className = "go";
+          go.textContent = "ABRIR";
+          go.addEventListener("click", () => callBridge(item.action, item.key, item.search));
+
+          row.appendChild(chk);
+          row.appendChild(go);
+          body.appendChild(row);
+        });
+
+        card.appendChild(body);
+        app.appendChild(card);
+      });
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      Object.keys(done).forEach(k => delete done[k]);
+      renderApp();
+      updateProgress();
+      toast("Checklist resetado");
     });
+
+    renderTabs();
+    renderApp();
+    updateProgress();
   </script>
 </body>
 </html>
