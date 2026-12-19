@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b0b0e" />
-  <title>Config Poco X5 - FF</title>
+  <title>Config Poco X6 5G - FF</title>
   <style>
     :root {
       --bg-base: #0b0b0e; --bg-surface: #141419; --bg-card: #191920; --bg-item: #1f1f27;
@@ -42,9 +42,9 @@
 <body>
   <header>
     <div class="top">
-      <span class="badge">POCO X5</span>
-      <h1>Config Poco X5 - FF</h1>
-      <span class="chip">DPI 400</span>
+      <span class="badge">POCO X6 5G</span>
+      <h1>Config Poco X6 5G - FF</h1>
+      <span class="chip">DPI 440</span>
     </div>
     <div class="prog-txt"><span>Progresso</span><span id="progText">0/27 (0%)</span></div>
     <div class="bar"><div class="fill" id="progFill"></div></div>
@@ -58,12 +58,12 @@
   <script>
     const DATA = [
       { cat: "sensi", title: "Sensibilidade (OB56)", copySensi: true, items: [
-        { id: "s1", label: "Geral", val: "190–200", search: "sensibilidade", action: "app:freefire", key: "sensi_geral" },
-        { id: "s2", label: "Ponto vermelho", val: "185–195", search: "sensibilidade", action: "app:freefire", key: "sensi_red" },
-        { id: "s3", label: "Mira 2x", val: "175–185", search: "sensibilidade", action: "app:freefire", key: "sensi_2x" },
-        { id: "s4", label: "Mira 4x", val: "165–180", search: "sensibilidade", action: "app:freefire", key: "sensi_4x" },
-        { id: "s5", label: "AWM / Francotirador", val: "120–145", search: "sensibilidade", action: "app:freefire", key: "sensi_awm" },
-        { id: "s6", label: "Olhadinha", val: "150–170", search: "sensibilidade", action: "app:freefire", key: "sensi_olhadinha" }
+        { id: "s1", label: "Geral", val: "185–198", search: "sensibilidade", action: "app:freefire", key: "sensi_geral" },
+        { id: "s2", label: "Ponto vermelho", val: "180–192", search: "sensibilidade", action: "app:freefire", key: "sensi_red" },
+        { id: "s3", label: "Mira 2x", val: "170–185", search: "sensibilidade", action: "app:freefire", key: "sensi_2x" },
+        { id: "s4", label: "Mira 4x", val: "160–180", search: "sensibilidade", action: "app:freefire", key: "sensi_4x" },
+        { id: "s5", label: "AWM / Francotirador", val: "115–140", search: "sensibilidade", action: "app:freefire", key: "sensi_awm" },
+        { id: "s6", label: "Olhadinha", val: "145–168", search: "sensibilidade", action: "app:freefire", key: "sensi_olhadinha" }
       ]},
       { cat: "tela", title: "Tela e Toque", items: [
         { id: "t1", label: "Taxa de atualização", val: "120 Hz", search: "taxa de atualizacao", action: "settings:display", key: "hz" },
@@ -79,7 +79,7 @@
         { id: "a4", label: "TalkBack", val: "Desativado", search: "talkback", action: "settings:accessibility", key: "talkback" }
       ]},
       { cat: "dev", title: "Opções do Desenvolvedor", items: [
-        { id: "d1", label: "Menor largura (DPI)", val: "400 dp", search: "menor largura", action: "settings:dev", key: "dpi" },
+        { id: "d1", label: "Menor largura (DPI)", val: "440 dp (teste 400–480)", search: "menor largura", action: "settings:dev", key: "dpi" },
         { id: "d2", label: "Escala de animação da janela", val: "0.5x ou Desligada", search: "escala de animacao", action: "settings:dev", key: "anim_win" },
         { id: "d3", label: "Escala de transição", val: "0.5x ou Desligada", search: "transicao", action: "settings:dev", key: "anim_trans" },
         { id: "d4", label: "Escala de duração do animator", val: "0.5x ou Desligada", search: "animator", action: "settings:dev", key: "anim_dur" },
@@ -170,9 +170,9 @@
           const copyBtn = document.createElement("button");
           copyBtn.type = "button";
           copyBtn.className = "btn-copy";
-          copyBtn.textContent = "Copiar sensi OB56";
+          copyBtn.textContent = "Copiar sensi OB56 (POCO X6 5G)";
           copyBtn.addEventListener("click", () => {
-            copyText("Geral 195 | Ponto vermelho 190 | 2x 180 | 4x 172 | AWM 135 | Olhadinha 160", "Sensi OB56 copiada");
+            copyText("Geral 192 | Ponto vermelho 186 | 2x 178 | 4x 170 | AWM 128 | Olhadinha 156", "Sensi OB56 copiada");
           });
           body.appendChild(copyBtn);
         }
