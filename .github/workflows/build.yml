@@ -30,8 +30,11 @@ jobs:
       - name: Compilar APK
         run: gradle :app:assembleDebug --no-daemon --stacktrace
 
+      - name: Renomear APK
+        run: mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/POCO-X6.apk
+
       - name: Enviar APK para download
         uses: actions/upload-artifact@v4
         with:
           name: POCO-X6-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/POCO-X6.apk
