@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0b0e" />
+  <title>Config Poco X5 - FF</title>
+  <style>
+    :root {
+      --bg-base: #0b0b0e;
+      --bg-surface: #141419;
+      --bg-card: #191920;
+      --bg-item: #1f1f27;
+      --bg-item-checked: #17171d;
+      --border: #2a2a35;
+      --border-strong: #383846;
+      --poco-yellow: #ffd400;
+      --poco-yellow-hover: #f0c600;
+      --poco-yellow-dim: rgba(255, 212, 0, 0.14);
+      --poco-yellow-glow: rgba(255, 212, 0, 0.25);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1b0;
+      --text-muted: #6e6e7d;
+      --danger: #ff4d4f;
+      --danger-dim: rgba(255, 77, 79, 0.14);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.4;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 11, 14, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .poco-badge {
+      background: var(--poco-yellow);
+      color: #0b0b0e;
+      font-weight: 900;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      padding: 4px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .dpi-chip {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--poco-yellow);
+      background: var(--poco-yellow-dim);
+      border: 1px solid rgba(255, 212, 0, 0.35);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+    }
+
+    .progress-label {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .progress-stats {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--poco-yellow);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-item);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e5be00 0%, #ffd400 100%);
+      border-radius: 999px;
+      transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 10px var(--poco-yellow-glow);
+    }
+
+    .auto-open-bar {
+      margin: 12px 16px 2px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .auto-open-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .auto-open-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .auto-open-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--bg-item);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--text-secondary);
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--poco-yellow-dim);
+      border-color: var(--poco-yellow);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(20px);
+      background-color: var(--poco-yellow);
+    }
+
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 16px 4px;
+      scrollbar-width: none;
+    }
+    .tabs-scroll::-webkit-scrollbar { display: none; }
+
+    .tab-pill {
+      flex: 0 0 auto;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .tab-pill.active {
+      background: var(--poco-yellow);
+      color: #0b0b0e;
+      border-color: var(--poco-yellow);
+    }
+
+    .main-content {
+      padding: 10px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .section-card.all-done {
+      border-color: rgba(255, 212, 0, 0.4);
+    }
+
+    .section-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: inherit;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      min-height: 60px;
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--poco-yellow-dim);
+      color: var(--poco-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .section-subtitle {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .section-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .section-counter {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg-item);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .section-counter.done {
+      background: var(--poco-yellow-dim);
+      color: var(--poco-yellow);
+      border-color: rgba(255, 212, 0, 0.35);
+    }
+
+    .chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--text-secondary);
+      transition: transform 0.2s ease;
+    }
+
+    .section-card.open .chevron {
+      transform: rotate(180deg);
+      color: var(--poco-yellow);
+    }
+
+    .section-body {
+      display: none;
+      padding: 0 12px 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-card.open .section-body {
+      display: block;
+    }
+
+    .section-actions {
+      padding-top: 12px;
+      margin-bottom: 10px;
+    }
+
+    .btn-copy-sensi {
+      width: 100%;
+      min-height: 48px;
+      background: var(--poco-yellow);
+      color: #0b0b0e;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(255, 212, 0, 0.18);
+    }
+
+    .btn-copy-sensi:active {
+      transform: scale(0.98);
+      background: var(--poco-yellow-hover);
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+    }
+
+    .section-body > .section-actions + .checklist {
+      padding-top: 0;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      background: var(--bg-item);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 10px 8px 12px;
+      min-height: 60px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .check-row.checked {
+      background: var(--bg-item-checked);
+      border-color: rgba(255, 212, 0, 0.3);
+    }
+
+    .check-label-area {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 0;
+    }
+
+    .check-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .custom-checkbox {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .custom-checkbox svg {
+      width: 15px;
+      height: 15px;
+      color: #0b0b0e;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.15s ease;
+    }
+
+    .check-row.checked .custom-checkbox {
+      background: var(--poco-yellow);
+      border-color: var(--poco-yellow);
+    }
+
+    .check-row.checked .custom-checkbox svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .item-text-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 3px;
+    }
+
+    .item-label {
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.28;
+    }
+
+    .check-row.checked .item-label {
+      color: var(--text-secondary);
+      text-decoration: line-through;
+      text-decoration-color: rgba(255, 212, 0, 0.45);
+    }
+
+    .item-value {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--poco-yellow);
+      width: fit-content;
+      background: var(--poco-yellow-dim);
+      border: 1px solid rgba(255, 212, 0, 0.25);
+      padding: 2px 8px;
+      border-radius: 6px;
+      line-height: 1.3;
+    }
+
+    .check-row.checked .item-value {
+      opacity: 0.65;
+    }
+
+    .btn-shortcut {
+      flex-shrink: 0;
+      min-width: 56px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .btn-shortcut:active {
+      transform: scale(0.95);
+      background: var(--poco-yellow-dim);
+      border-color: var(--poco-yellow);
+      color: var(--poco-yellow);
+    }
+
+    .btn-shortcut svg {
+      width: 15px;
+      height: 15px;
+      color: var(--poco-yellow);
+    }
+
+    .footer-actions {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-reset {
+      width: 100%;
+      min-height: 50px;
+      background: var(--danger-dim);
+      color: var(--danger);
+      border: 1px solid rgba(255, 77, 79, 0.35);
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding: 4px 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1f1f27;
+      color: var(--poco-yellow);
+      border: 1px solid var(--poco-yellow);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      z-index: 140;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 120;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 20px;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--poco-yellow);
+      background: var(--poco-yellow-dim);
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .modal-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .path-box {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .path-box-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .path-box-value {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .search-term-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--poco-yellow-dim);
+      border: 1px solid rgba(255, 212, 0, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-term-text {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--poco-yellow);
+    }
+
+    .search-copied-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #0b0b0e;
+      background: var(--poco-yellow);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .modal-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-modal {
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .btn-modal-cancel {
+      background: var(--bg-item);
+      color: var(--text-primary);
+    }
+
+    .btn-modal-primary {
+      background: var(--poco-yellow);
+      color: #0b0b0e;
+      border-color: var(--poco-yellow);
+      font-weight: 800;
+    }
+
+    .btn-modal-confirm {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="sticky-header">
+      <div class="brand-row">
+        <div class="brand-title-wrap">
+          <span class="poco-badge">POCO X5 5G</span>
+          <h1>Config Poco X5 - FF</h1>
+        </div>
+        <span class="dpi-chip">DPI 400</span>
+      </div>
+
+      <div class="progress-header">
+        <span class="progress-label">Progresso dos ajustes</span>
+        <span class="progress-stats" id="progressStats">0/27 aplicados (0%)</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <div class="auto-open-bar">
+      <div class="auto-open-text">
+        <span class="auto-open-title">Atalho rápido ao marcar opção</span>
+        <span class="auto-open-sub">Copia busca no navegador ou abre direto no APK</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="toggleAutoOpen" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <nav class="tabs-scroll" aria-label="Categorias">
+      <button class="tab-pill active" data-filter="all">Todas</button>
+      <button class="tab-pill" data-filter="sensi">Sensibilidade</button>
+      <button class="tab-pill" data-filter="tela">Tela e Toque</button>
+      <button class="tab-pill" data-filter="acessibilidade">Acessibilidade</button>
+      <button class="tab-pill" data-filter="dev">Desenvolvedor</button>
+      <button class="tab-pill" data-filter="gameturbo">Game Turbo</button>
+      <button class="tab-pill" data-filter="bateria">Bateria</button>
+    </nav>
+
+    <main class="main-content" id="sectionsContainer"></main>
+
+    <div class="main-content" style="padding-top: 0;">
+      <div class="footer-actions">
+        <button type="button" class="btn-reset" id="btnReset">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          Resetar checklist
+        </button>
+        <p class="footer-note">Atualizado para OB56 (Dez/2026) • Poco X5 5G • DPI 400 • 120 Hz</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="shortcutModal" role="dialog" aria-modal="true" aria-labelledby="scModalTitle">
+    <div class="modal-sheet">
+      <span class="modal-tag" id="scModalTarget">VALOR: --</span>
+      <h2 class="modal-title" id="scModalTitle">Caminho nas Configurações</h2>
+      <p class="modal-desc">Termo copiado automaticamente para você colar na busca das <b>Configurações</b> do Poco X5:</p>
+
+      <div class="path-box">
+        <div class="path-box-label">Caminho no Poco X5 (MIUI / HyperOS)</div>
+        <div class="path-box-value" id="scModalPath">--</div>
+      </div>
+
+      <div class="search-term-chip">
+        <span class="search-term-text" id="scModalSearch">--</span>
+        <span class="search-copied-badge">Copiado!</span>
+      </div>
+
+      <div class="modal-buttons">
+        <button type="button" class="btn-modal btn-modal-cancel" id="btnCloseShortcut">Fechar</button>
+        <button type="button" class="btn-modal btn-modal-primary" id="btnCopySearchAgain">Copiar termo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="
