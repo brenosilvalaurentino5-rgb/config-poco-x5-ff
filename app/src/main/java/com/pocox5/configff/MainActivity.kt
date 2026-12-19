@@ -9,7 +9,9 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.webkit.JavascriptInterface
+import android.webkit.WebChromeClient
 import android.webkit.WebView
+import android.webkit.WebViewClient
 import android.widget.Toast
 
 class MainActivity : Activity() {
@@ -21,11 +23,21 @@ class MainActivity : Activity() {
         window.statusBarColor = Color.parseColor("#0B0B0E")
         window.navigationBarColor = Color.parseColor("#0B0B0E")
 
-        val webView = WebView(this)
-        webView.settings.javaScriptEnabled = true
-        webView.settings.domStorageEnabled = true
-        webView.addJavascriptInterface(AndroidBridge(), "AndroidBridge")
-        webView.loadUrl("file:///android_asset/index.html")
+        val webView = WebView(this).apply {
+            isFocusable = true
+            isFocusableInTouchMode = true
+            requestFocus()
+
+            settings.javaScriptEnabled = true
+            settings.domStorageEnabled = true
+            settings.allowFileAccess = true
+
+            webViewClient = WebViewClient()
+            webChromeClient = WebChromeClient()
+            addJavascriptInterface(AndroidBridge(), "AndroidBridge")
+            loadUrl("file:///android_asset/index.html")
+        }
+
         setContentView(webView)
     }
 
@@ -44,13 +56,12 @@ class MainActivity : Activity() {
                                 Toast.makeText(this@MainActivity, "Free Fire não encontrado.", Toast.LENGTH_SHORT).show()
                             }
                         }
-
                         "app:gameturbo" -> {
                             try {
                                 val gtIntent = Intent().apply {
                                     component = ComponentName(
                                         "com.miui.securitycenter",
-                                        "com.miui.gamebooster.ui.GameBoosterRealMainActivity"
+                                        "com.miui.gamebooster.ui.GameBoosterRealActivity"
                                     )
                                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                 }
@@ -64,7 +75,6 @@ class MainActivity : Activity() {
                                 }
                             }
                         }
-
                         "app:freefire_battery" -> {
                             val pkg = when {
                                 packageManager.getLaunchIntentForPackage("com.dts.freefireth") != null -> "com.dts.freefireth"
@@ -77,27 +87,10 @@ class MainActivity : Activity() {
                                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                 }
                                 startActivity(detailsIntent)
-                            } else {
-                                startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                             }
                         }
-
-                        else -> {
-                            val intent = Intent(action).apply {
-                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                if (argKey.isNotEmpty()) {
-                                    putExtra(":settings:fragment_args_key", argKey)
-                                }
-                            }
-                            startActivity(intent)
-                        }
                     }
-                } catch (e: Exception) {
-                    try {
-                        startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                    } catch (_: Exception) {
-                        Toast.makeText(this@MainActivity, "Não foi possível abrir esta tela.", Toast.LENGTH_SHORT).show()
-                    }
+                } catch (_: Exception) {
                 }
             }
         }
